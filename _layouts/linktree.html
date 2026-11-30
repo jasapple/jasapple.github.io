@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ page.title | default: site.title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
+  <style>
+    :root {
+      --bg: #1b1c1e;
+      --card-bg: #242528;
+      --text: #f5f5f5;
+      --muted: #9a9ca0;
+      --accent: #1f8dd6;
+      --border: #3a3b3e;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 48px 16px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+    .avatar {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--card-bg);
+      border: 3px solid var(--accent);
+      margin-bottom: 18px;
+      box-shadow: 0 0 0 6px rgba(31, 141, 214, 0.12);
+    }
+    h1 {
+      font-size: 1.5rem;
+      margin: 0 0 4px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .tagline {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 0 0 32px;
+    }
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .link-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      padding: 16px 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 600;
+      transition: border-color 0.15s ease, transform 0.1s ease, background 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .link-btn:active {
+      transform: scale(0.98);
+      background: #2b2c30;
+    }
+    .link-btn:hover {
+      border-color: var(--accent);
+    }
+    .link-btn .icon {
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .link-btn .icon svg { width: 22px; height: 22px; }
+    .icon.li { color: #4a9eed; }
+    .icon.gh { color: #ffffff; }
+    .icon.cr { color: #ff6b00; }
+    .icon.mail { color: var(--accent); }
+    .link-btn .label {
+      flex: 1;
+      text-align: left;
+    }
+    .link-btn .sub {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 400;
+      margin-top: 2px;
+    }
+    footer.site-footer {
+      margin-top: 40px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    footer.site-footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    {{ content }}
+    <footer class="site-footer">
+      <a href="{{ '/' | relative_url }}">jasapple.com</a>
+    </footer>
+  </div>
+</body>
+</html>
