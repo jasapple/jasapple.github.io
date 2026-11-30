@@ -18,6 +18,6 @@ You can use the `build.sh` and the `serve.sh`, focused on using macOS's containe
 ### macOS container
 `container system start`
 
-`container build -g github=pages`
+`container build -t github-pages .`
 
 `container run --rm -p 4000:4000 -v "$(pwd):/site" github-pages`
